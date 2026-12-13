@@ -83,7 +83,7 @@ tasklist /v > C:\Forensics_Output\running_processes.txt
 **Purpose:**
 - Retrieves a list of currently running processes.
 - Displays additional process details, including window titles and session information.
-- Helps identify unfamiliar or potentially suspicious processes.
+- Helps identify unfamiliar or potentially suspicious services and background processes.
 - Provides information that can be used for further forensic investigation.
 
 Export system services status
@@ -94,10 +94,6 @@ sc query > C:\Forensics_Output\services_status.txt
 
 <img width="1025" height="642" alt="Screenshot (906)" src="https://github.com/user-attachments/assets/d507a66b-ef88-4250-989d-838667a04d2b" />
 
-
-**Explanation:** This provides a snapshot of active software applications and
-background daemons, which is vital for idenƟfying malicious code running
-in memory.
 
 
 ### **Step 4: Acquiring Process Memory and Triage Artifacts**
