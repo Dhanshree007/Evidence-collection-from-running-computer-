@@ -87,7 +87,9 @@ ipconfig /all > C:\Forensics_Output\ipconfig_output.txt
 :: Export local DNS resolver cache
 ipconfig /displaydns
 
+
 <img width="1014" height="661" alt="Screenshot (902)" src="https://github.com/user-attachments/assets/87dd170b-be01-43f0-9b6f-040857389f3b" />
+
 
 Explanation:
 This information helps investigators identify suspicious network connections, potential command-and-control (C2) communication, and unauthorised remote access. By associating network connections and open ports with their respective Process IDs (PIDs), investigators can determine which processes are responsible for the network activity.
