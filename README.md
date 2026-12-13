@@ -1,17 +1,5 @@
 # Live System Forensics: Volatile and Non-Volatile Evidence Collection
 
-## 1. Objective
-
-To acquire volatile and non-volatile digital evidence from an active computer system through live forensic investigation. The process focuses on collecting important system information while maintaining evidence integrity and following proper forensic chain-of-custody procedures.
-
-## 2. Overview and Theoretical Background
-
-A running computer system contains valuable digital evidence in its RAM, active network connections, running processes, and temporary system data.
-
-Shutting down a system before collecting this information may result in the permanent loss of volatile evidence, including encryption keys, active network sessions, running malware activities, and information stored in memory.
-
-**Live forensics**, also known as live response or forensic triage, involves examining a running system and collecting its current state using trusted forensic utilities before proceeding with static disk acquisition.
-
 ### Key Concepts
 
 - **Volatile Evidence:** Digital information that is lost when a system loses power. Examples include RAM contents, active network connections, running processes, and encryption keys.
@@ -22,21 +10,10 @@ Shutting down a system before collecting this information may result in the perm
 
 - **Chain of Custody:** A documented record of evidence collection, handling, transfer, and storage to maintain its authenticity and integrity.
 
-## 3. Requirements and Tools
-
 ### Target Environment
 - Running Windows operating system or Windows virtual machine.
 
-### Tools and Utilities
-
-| Tool | Purpose |
-|---|---|
-| FTK Imager Lite | Acquisition of physical memory (RAM). |
-| WinPmem | Forensic memory acquisition. |
-| Command Prompt | Identification of system processes and network connections. |
-| PowerShell | Collection of system information and live response data. |
-
-## 4. Step-by-Step Execution Procedure
+## Step-by-Step Execution Procedure
 
 ### Step 1: Creating a Dedicated Evidence Directory
 
@@ -73,11 +50,9 @@ netstat -ano > C:\Forensics_Output\netstat_output.txt
 - Redirects the command output into a text file.
 - Helps document the network activity present at the time of investigation.
 
-**Output File:** `netstat_output.txt`
-
 <img width="1021" height="621" alt="Screenshot (899)" src="https://github.com/user-attachments/assets/a72db513-2a60-4435-9c3e-bed3137d0769" />
 
-:: Capture complete network adapter configuraƟon
+:: Capture complete network adapter configuration
 ipconfig /all > C:\Forensics_Output\ipconfig_output.txt
 
 <img width="760" height="97" alt="Screenshot (900)" src="https://github.com/user-attachments/assets/6b9bfc18-18f6-4b6d-a03f-f19ae813ee53" />
@@ -89,11 +64,6 @@ ipconfig /displaydns
 
 
 <img width="1014" height="661" alt="Screenshot (902)" src="https://github.com/user-attachments/assets/87dd170b-be01-43f0-9b6f-040857389f3b" />
-
-
-Explanation:
-This information helps investigators identify suspicious network connections, potential command-and-control (C2) communication, and unauthorised remote access. By associating network connections and open ports with their respective Process IDs (PIDs), investigators can determine which processes are responsible for the network activity.
-
 
 ### Step 3: Enumerating Running Processes and Services
 
@@ -115,13 +85,6 @@ tasklist /v > C:\Forensics_Output\running_processes.txt
 - Displays additional process details, including window titles and session information.
 - Helps identify unfamiliar or potentially suspicious processes.
 - Provides information that can be used for further forensic investigation.
-
-**Output File:** `running_processes.txt`
-
-**Explanation:**
-
-Examining running processes helps investigators identify unusual or potentially malicious applications operating on the system. The collected process information can be used to investigate suspicious activities and identify processes that may require further examination.
-
 
 Export system services status
 sc query > C:\Forensics_Output\services_status.txt
@@ -160,9 +123,6 @@ Process-specific memory data was collected using Windows Task Manager to preserv
 
 <img width="549" height="304" alt="Screenshot (908)" src="https://github.com/user-attachments/assets/018dcf17-12cb-4aed-a067-e9e2a635f0ba" />
 
-**Explanation:** Capturing targeted process memory allows forensic analysts to
-inspect applicaƟon threads, open handles, and acƟve variables without
-risking a kernel panic or system crash.
 
 ### **Step 5: Generating Cryptographic Hashes for Integrity Verification**
 
@@ -181,9 +141,6 @@ Get-FileHash -Path "C:\Forensics_Output\netstat_output.txt" -Algorithm SHA256
 - Helps detect unauthorised modifications to the file.
 - Supports evidence integrity verification during forensic examination.
 
-**Explanation:**
-
-The generated hash value acts as a digital fingerprint of the file. Recalculating the hash later and comparing both values helps determine whether the file has been altered since the initial hashing.
 
 **Output:** SHA-256 hash value of `netstat_output.txt`.
 
