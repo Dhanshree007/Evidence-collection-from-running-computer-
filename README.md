@@ -36,3 +36,20 @@ Shutting down a system before collecting this information may result in the perm
 | Command Prompt | Identification of system processes and network connections. |
 | PowerShell | Collection of system information and live response data. |
 
+## 4. Step-by-Step Execution Procedure
+
+### Step 1: Creating a Dedicated Evidence Directory
+
+A separate folder was created on the local system to store all collected forensic evidence and output files. This helps keep the collected data organised and prevents accidental overwriting of existing files.
+
+**Command:**
+
+```cmd
+mkdir Forensics_Output
+```
+
+**Purpose:**
+- Creates a dedicated folder for storing forensic output.
+- Keeps collected evidence organised in one location.
+- Helps separate investigation-related files from other system data.
+
